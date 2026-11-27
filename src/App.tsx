@@ -18,7 +18,7 @@ import {
   DrillRecord,
   AuditLog
 } from './types';
-import { storage } from './services/storage';
+import { storage, DEFAULT_LOGO_URL } from './services/storage';
 import { Navbar } from './components/Navbar';
 import { HomeView } from './components/views/HomeView';
 import { HistoryView } from './components/views/HistoryView';
@@ -615,9 +615,11 @@ export default function App() {
       <footer className="bg-slate-900 border-t border-slate-800 text-slate-400 py-8 px-4 sm:px-6 lg:px-8 text-xs">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center space-x-3">
-            <div className="w-7 h-7 rounded-lg bg-emerald-600 text-white font-extrabold flex items-center justify-center text-xs">
-              di
-            </div>
+            <img
+              src={company.logoUrl || DEFAULT_LOGO_URL}
+              alt="Logo Data Integral Soluciones S.A.S."
+              className="h-9 w-12 object-contain rounded-lg bg-white px-1 py-0.5 shadow"
+            />
             <div>
               <p className="font-bold text-white text-sm">{company.name}</p>
               <p className="text-[11px] text-slate-400">NIT: {company.nit} · {company.city} · Sede Poblado</p>

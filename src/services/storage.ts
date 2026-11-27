@@ -36,6 +36,8 @@ const STORAGE_KEYS = {
   AUDIT_LOGS: 'data_integral_audit_logs_v2',
 };
 
+export const DEFAULT_LOGO_URL = '/assets/aistudio/Data_integral_f27662d3.png';
+
 // Initial Company Data - Conforme al Organigrama Oficial
 export const initialCompanySettings: CompanySettings = {
   name: 'Data Integral Soluciones S.A.S.',
@@ -51,7 +53,7 @@ export const initialCompanySettings: CompanySettings = {
   representativeName: 'CEO',
   sstLeaderName: 'Coordinador',
   sstLicenseNumber: 'SST-2023-ANT-00941',
-  logoUrl: '',
+  logoUrl: DEFAULT_LOGO_URL,
   totalEmployees: 20,
 };
 
@@ -1247,7 +1249,12 @@ class StorageService {
 
   // Company Settings
   getCompany(): CompanySettings {
-    return this.get<CompanySettings>(STORAGE_KEYS.COMPANY, initialCompanySettings);
+    const company = this.get<CompanySettings>(STORAGE_KEYS.COMPANY, initialCompanySettings);
+    return {
+      ...initialCompanySettings,
+      ...company,
+      logoUrl: company.logoUrl || DEFAULT_LOGO_URL,
+    };
   }
   saveCompany(settings: CompanySettings): void {
     this.set(STORAGE_KEYS.COMPANY, settings);

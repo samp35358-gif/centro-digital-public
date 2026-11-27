@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Settings, Upload, Image, Save, X, Building2, Shield } from 'lucide-react';
 import { CompanySettings } from '../../types';
+import { DEFAULT_LOGO_URL } from '../../services/storage';
 
 interface EditCompanyModalProps {
   company: CompanySettings;
@@ -14,7 +15,7 @@ export const EditCompanyModal: React.FC<EditCompanyModalProps> = ({
   onClose,
 }) => {
   const [formData, setFormData] = useState<CompanySettings>({ ...company });
-  const [logoPreview, setLogoPreview] = useState<string>(company.logoUrl);
+  const [logoPreview, setLogoPreview] = useState<string>(company.logoUrl || DEFAULT_LOGO_URL);
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -63,14 +64,8 @@ export const EditCompanyModal: React.FC<EditCompanyModalProps> = ({
               Logo de Data Integral (Editable)
             </span>
             <div className="flex items-center gap-4">
-              <div className="w-16 h-16 rounded-xl bg-white border border-slate-300 flex items-center justify-center overflow-hidden p-1 shadow-xs flex-shrink-0">
-                {logoPreview ? (
-                  <img src={logoPreview} alt="Logo" className="w-full h-full object-contain" />
-                ) : (
-                  <div className="w-full h-full rounded-lg bg-emerald-600 text-white flex items-center justify-center font-black text-xl">
-                    di
-                  </div>
-                )}
+              <div className="w-20 h-16 rounded-xl bg-white border border-slate-300 flex items-center justify-center overflow-hidden p-1.5 shadow-xs flex-shrink-0">
+                <img src={logoPreview || DEFAULT_LOGO_URL} alt="Logo Oficial Data Integral" className="w-full h-full object-contain" />
               </div>
 
               <div className="flex-1 space-y-2">
@@ -85,16 +80,16 @@ export const EditCompanyModal: React.FC<EditCompanyModalProps> = ({
                       className="hidden" 
                     />
                   </label>
-                  {logoPreview && (
+                  {logoPreview !== DEFAULT_LOGO_URL && (
                     <button
                       type="button"
                       onClick={() => {
-                        setLogoPreview('');
-                        setFormData({ ...formData, logoUrl: '' });
+                        setLogoPreview(DEFAULT_LOGO_URL);
+                        setFormData({ ...formData, logoUrl: DEFAULT_LOGO_URL });
                       }}
                       className="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-200 text-xs"
                     >
-                      Restablecer por defecto
+                      Restablecer logo oficial
                     </button>
                   )}
                 </div>

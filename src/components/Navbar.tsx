@@ -21,7 +21,7 @@ import {
   Building2
 } from 'lucide-react';
 import { MainTab, SubModule, UserProfile, CompanySettings } from '../types';
-import { availableUsers } from '../services/storage';
+import { availableUsers, DEFAULT_LOGO_URL } from '../services/storage';
 
 interface NavbarProps {
   currentTab: MainTab;
@@ -89,17 +89,11 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="relative group cursor-pointer flex-shrink-0"
               title="Haz clic para personalizar el logo y datos de Data Integral"
             >
-              {company.logoUrl ? (
-                <img 
-                  src={company.logoUrl} 
-                  alt="Data Integral" 
-                  className="h-10 w-10 sm:h-12 sm:w-12 object-contain rounded-lg bg-white p-1 shadow border border-emerald-500/30" 
-                />
-              ) : (
-                <div className="h-10 w-10 sm:h-12 sm:w-12 rounded-xl bg-gradient-to-br from-emerald-500 via-teal-600 to-blue-700 flex items-center justify-center shadow-lg border border-white/20 group-hover:scale-105 transition-transform">
-                  <span className="font-extrabold text-white text-lg tracking-wider">di</span>
-                </div>
-              )}
+              <img 
+                src={company.logoUrl || DEFAULT_LOGO_URL} 
+                alt="Data Integral Soluciones S.A.S." 
+                className="h-10 sm:h-12 w-14 sm:w-16 object-contain rounded-xl bg-white px-1.5 py-1 shadow-md border border-emerald-500/30 group-hover:scale-105 transition-transform" 
+              />
               <div className="absolute -bottom-1 -right-1 bg-emerald-500 rounded-full p-0.5 border-2 border-slate-900 text-white text-[9px]">
                 <Settings className="w-2.5 h-2.5" />
               </div>
